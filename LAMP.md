@@ -1,8 +1,8 @@
-# 异常
+## 异常
 ```
 yum remove epel-release
 ```
-# 安装AMP
+## 安装AMP
 ```
 rpm -Uvh https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
 rpm -Uvh https://centos7.iuscommunity.org/ius-release.rpm
@@ -28,7 +28,7 @@ php72u-xml.x86_64 0:7.2.6-1.ius.centos7 \
 httpd24u* \
 php72u* \
 ```
-# 修改Apache配置文件
+## 修改Apache配置文件
 ```
 mv \
 /etc/httpd/conf.d/ssl.conf \
@@ -44,7 +44,7 @@ mv \
 && { \
 echo ''; \
 echo '#'; \
-echo '# Custom configuration'; \
+echo '## Custom configuration'; \
 echo '#'; \
 echo 'ServerName localhost'; \
 echo 'KeepAlive On'; \
@@ -59,7 +59,7 @@ echo 'UseCanonicalName On'; \
 echo 'UseCanonicalPhysicalPort On'; \
 } >> /etc/httpd/conf/httpd.conf
 ```
-# 禁用不需要的Apache模块
+## 禁用不需要的Apache模块
 ```
 sed -i \
 -e 's~^\(LoadModule .*\)$~#\1~g' \
@@ -84,14 +84,14 @@ sed -i \
 /etc/httpd/conf.modules.d/00-lua.conf \
 /etc/httpd/conf.modules.d/00-proxy.conf \
 ```
-# 修改Limit
+## 修改Limit
 ```
 { \
 echo ''; \
 echo -e '@apache\tsoft\tnproc\t85'; \
 echo -e '@apache\thard\tnproc\t170'; \
 } >> /etc/security/limits.conf
-# 修改PHP配置文件
+## 修改PHP配置文件
 cp -pf \
 /etc/php.d/00-php.ini \
 /etc/php.d/00-php.ini.default \
@@ -139,29 +139,29 @@ cp -pf \
 -e 's~^\([ \t]*\)#\(SetHandler "proxy:unix:.*\)$~\1\2~' \
 /etc/httpd/conf.d/php-fpm.conf
 ```
-# MariaDB配置
+## MariaDB配置
 ```
 [mysqld]
 performance_schema = off
 ```
-# 磁盘挂载
+## 磁盘挂载
 ```
 mkfs.ext4 /dev/vdb
 echo '/dev/vdb /home ext4 defaults 0 0' >> /etc/fstab
 mount -a
 ```
-# 开机启动
+## 开机启动
 ```
 systemctl enable httpd
 systemctl enable php-fpm
 systemctl enable mariadb
 ```
-# 其他
+## 其他
 ```
 yum install memcached
 systemctl enable memcached
 ```
-# 补充
+## 补充
 ```
 fpm-php:
 log_level = error
