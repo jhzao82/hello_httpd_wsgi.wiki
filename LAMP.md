@@ -1,3 +1,5 @@
+安装环境操作说明，可以参考该文档，安装必要的LAMP生产环境。
+
 ## 异常
 ```
 yum remove epel-release
