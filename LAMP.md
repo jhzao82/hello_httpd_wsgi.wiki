@@ -91,7 +91,9 @@ echo ''; \
 echo -e '@apache\tsoft\tnproc\t85'; \
 echo -e '@apache\thard\tnproc\t170'; \
 } >> /etc/security/limits.conf
+```
 ## 修改PHP配置文件
+```
 cp -pf \
 /etc/php.d/00-php.ini \
 /etc/php.d/00-php.ini.default \
