@@ -23,7 +23,7 @@ php72u-xml.x86_64 0:7.2.6-1.ius.centos7 \
 && yum versionlock add \
 httpd24u* \
 php72u* \
-#修改Apache配置文件
+# 修改Apache配置文件
 mv \
 /etc/httpd/conf.d/ssl.conf \
 /etc/httpd/conf.d/ssl.conf.off \
