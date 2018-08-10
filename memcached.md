@@ -14,7 +14,7 @@ memcached-tool 127.0.0.1:11211 display
 
 memcached-tool 127.0.0.1:11211 stats
 
-<?php
+```<?php
 $connect = new Memcached;  //声明一个新的memcached链接
 $connect->setOption(Memcached::OPT_COMPRESSION, false); //关闭压缩功能
 $connect->setOption(Memcached::OPT_BINARY_PROTOCOL, true); //使用binary二进制协议
@@ -24,4 +24,4 @@ $connect->setSaslAuthData('aaaaaaaaaa', 'password'); //设置OCS帐号密码进�
 $connect->set("hello", "world");
 echo 'hello: ',$connect->get("hello");
 $connect->quit();
-?>
+?>```
