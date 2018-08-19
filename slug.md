@@ -1,28 +1,15 @@
 ```
-public static function slugify($text)
-{
-  // replace non letter or digits by -
-  $text = preg_replace('~[^\pL\d]+~u', '-', $text);
-
-  // transliterate
-  $text = iconv('utf-8', 'us-ascii//TRANSLIT', $text);
-
-  // remove unwanted characters
-  $text = preg_replace('~[^-\w]+~', '', $text);
-
-  // trim
-  $text = trim($text, '-');
-
-  // remove duplicate -
-  $text = preg_replace('~-+~', '-', $text);
-
-  // lowercase
-  $text = strtolower($text);
-
-  if (empty($text)) {
-    return 'n-a';
-  }
-
-  return $text;
-}
+<?php  
+$str = "!@#$%^&*（中'文：；﹑•中'文中'文().,<>|[]'\""; 
+ 
+//中文标点
+$char = "。、！？：；﹑•＂…‘’“”〝〞∕¦‖—　〈〉﹞﹝「」‹›〖〗】【»«』『〕〔》《﹐¸﹕︰﹔！¡？¿﹖﹌﹏﹋＇´ˊˋ―﹫︳︴¯＿￣﹢﹦﹤‐­˜﹟﹩﹠﹪﹡﹨﹍﹉﹎﹊ˇ︵︶︷︸︹︿﹀︺︽︾ˉ﹁﹂﹃﹄︻︼（）";
+ 
+$pattern = array(
+    "/[[:punct:]]/i", //英文标点符号
+    '/['.$char.']/u', //中文标点符号
+    '/[ ]{2,}/'
+);
+$str = preg_replace($pattern, ' ', $str);
+echo $str;
 ```
