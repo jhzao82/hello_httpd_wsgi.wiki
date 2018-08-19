@@ -1,3 +1,4 @@
+```
 public static function slugify($text)
 {
   // replace non letter or digits by -
@@ -24,3 +25,4 @@ public static function slugify($text)
 
   return $text;
 }
+```
